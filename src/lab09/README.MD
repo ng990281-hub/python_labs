@@ -1,6 +1,6 @@
-### ЛР9 — «База данных» на CSV: CRUD-функции над students.csv и CLI
+# ЛР9 — «База данных» на CSV: CRUD-функции над students.csv и CLI
 ## Задание А
-# group.py
+### group.py
 ``` python
 
 import csv
@@ -155,7 +155,7 @@ def update_student(path, fio, **fields):
 8. update_student() - Позволяет обновить информацию о конкретном студенте. Если студент найден и данные прошли проверку, изменения сохраняются.
 
 ## Задание В
-# cli_students.py
+### cli_students.py
 ``` python
 
 import argparse
@@ -293,5 +293,5 @@ if __name__ == "__main__":
 ![](../../images/lab09/sort_gpa.png)
 7. update_student
 ![](../../images/lab09/update_group.png)
-# Итоговый файл
+### Итоговый файл
 ![](../../images/lab09/finish_csv.png)
