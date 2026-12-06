@@ -1,4 +1,3 @@
-
 import argparse
 import sys
 
@@ -13,11 +12,12 @@ from src.lab09.group import (
 
 
 def main():
+    """Обрабатывает команды пользователя и выполняет операции с данными студентов."""
     parser = argparse.ArgumentParser(description="CLI-утилита для управления данными студентов")
 
-    parser.add_argument("--db",default="data/lab09/students.csv",help="Путь к базе данных")
+    parser.add_argument("--db", default="data/lab09/students.csv", help="Путь к базе данных")
 
-    subparsers = parser.add_subparsers(dest="command",required=True)
+    subparsers = parser.add_subparsers(dest="command", required=True)
 
     # Добавление студента
     parser_add = subparsers.add_parser("add", help="Добавить студента")

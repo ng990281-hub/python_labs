@@ -14,6 +14,7 @@ HEADER = STUDENT_FIELDS
 
 
 def ensure_storage(path):
+    """Создает CSV-файл с заголовком, если он еще не существует."""
     path = Path(path)
 
     if not path.exists():
@@ -25,6 +26,7 @@ def ensure_storage(path):
 
 
 def load_students(path):
+    """Загружает студентов из CSV-файла и проверяет корректность данных."""
     ensure_storage(path)
 
     with open(path, "r", encoding="utf-8", newline="") as f:
@@ -51,6 +53,7 @@ def load_students(path):
 
 
 def save_students(path, students):
+    """Проверяет данные студентов и сохраняет их в CSV-файл."""
     for student in students:
         validate_student(student)
 
@@ -64,6 +67,7 @@ def save_students(path, students):
 
 
 def add_student(path, student):
+    """Добавляет нового студента, если студент с таким ФИО еще не существует."""
     validate_student(student)
 
     students = load_students(path)
@@ -77,6 +81,7 @@ def add_student(path, student):
 
 
 def list_students(path, sort_by=None):
+    """Возвращает список студентов с возможностью сортировки по ФИО или GPA."""
     if sort_by not in (None, "fio", "gpa"):
         raise ValueError("Неизвестное поле сортировки")
 
@@ -89,17 +94,16 @@ def list_students(path, sort_by=None):
 
 
 def find_students(path, substr):
+    """Находит студентов, в ФИО которых содержится заданная подстрока."""
     students = load_students(path)
 
     substr_l = substr.lower()
 
-    return [
-        s for s in students
-        if substr_l in s["fio"].lower()
-    ]
+    return [s for s in students if substr_l in s["fio"].lower()]
 
 
 def remove_student(path, fio):
+    """Удаляет студента по ФИО и возвращает количество удаленных записей."""
     students = load_students(path)
 
     new = [s for s in students if s["fio"] != fio]
@@ -113,6 +117,7 @@ def remove_student(path, fio):
 
 
 def update_student(path, fio, **fields):
+    """Изменяет данные студента по ФИО после проверки новых значений."""
     for k in fields:
         if k not in HEADER:
             raise KeyError(f"Неизвестный ключ: {k}")
